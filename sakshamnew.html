@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project MARGA Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 1. THE SETUP --- */
+        :root {
+            --primary-blue: #004a99;
+            --secondary-blue: #e3f2fd;
+            --primary-yellow: #FDD835;
+            --accent-yellow: #FFC107;
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+        }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* Aligns slides to the top */
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            overflow-y: auto; /* Allows scrolling through slides */
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 1280px;
+            height: 720px;
+            background-color: var(--text-light);
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 50px;
+            flex-shrink: 0; /* Prevents slides from shrinking */
+        }
+        .slide-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+        }
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #aaa;
+        }
+        .slide-title {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 44px;
+            font-weight: 700;
+            color: var(--text-dark);
+            width: 100%;
+            text-align: left;
+            margin: 0 0 20px 0;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        /* --- 2. SLIDE-SPECIFIC STYLES --- */
+
+        /* SLIDE 1: Title */
+        .title-slide {
+            padding: 0;
+            display: grid;
+            grid-template-columns: 50% 50%;
+        }
+        .title-text {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 100px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .title-text h1 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 72px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.1;
+        }
+        .title-text p {
+            font-size: 28px;
+            font-weight: 300;
+            margin: 20px 0 0 0;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+        .title-image-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .title-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* SLIDE 2: Need (The Big Picture) */
+        .need-slide-intro {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+        }
+        .need-slide-intro h2 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 52px;
+            margin-bottom: 20px;
+        }
+        .need-slide-intro .insight {
+            font-size: 32px;
+            line-height: 1.5;
+        }
+        .need-slide-intro .insight-boxes {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .insight-box {
+            padding: 30px;
+            border-radius: 12px;
+            font-size: 28px;
+            font-weight: 700;
+            width: 400px;
+        }
+        .insight-box.skill-gap {
+            background-color: #fffde7; /* Light yellow */
+            color: #F57F17; /* Dark yellow/orange */
+            border: 2px solid var(--primary-yellow);
+        }
+        .insight-box.support-gap {
+            background-color: var(--secondary-blue); /* Light blue */
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        /* SLIDE 3: Need (The Data) */
+        .need-slide-data .chart-container {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+            align-items: center;
+            gap: 40px;
+            flex-grow: 1;
+        }
+        .chart-wrapper {
+            width: 50%;
+            text-align: center;
+        }
+        .chart-source {
+            font-size: 14px;
+            font-style: italic;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        /* SLIDE 4: Approach (3 Pillars) */
+        .approach-slide-pillars .content-area {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            flex-grow: 1;
+            align-items: center;
+            justify-content: center;
+        }
+        .pillar {
+            flex: 1;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 400px;
+            justify-content: center;
+        }
+        .pillar .icon {
+            font-size: 48px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        .pillar.highlight {
+            background-color: #fffde7;
+            border-color: var(--primary-yellow);
+            box-shadow: 0 4px 12px rgba(253, 216, 53, 0.2);
+        }
+        .pillar.highlight .icon {
+            color: var(--accent-yellow);
+        }
+        .pillar h3 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 15px 0;
+        }
+        .pillar p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+        }
+        .arrow {
+            font-size: 48px;
+            color: #adb5bd;
+        }
+
+        /* SLIDE 5, 6, 7: Pillar Details */
+        .pillar-detail-slide .content-area {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-grow: 1;
+        }
+        .pillar-detail-slide .icon-column {
+            flex-basis: 30%;
+            text-align: center;
+        }
+        .pillar-detail-slide .icon-column .icon {
+            font-size: 150px;
+            color: var(--primary-yellow);
+        }
+        .pillar-detail-slide .icon-column .icon.bridge {
+            color: var(--primary-blue);
+        }
+        .pillar-detail-slide .icon-column .icon.support {
+            color: #007bff; /* A different blue for support */
+        }
+        .pillar-detail-slide .text-column {
+            flex-basis: 70%;
+        }
+        .pillar-detail-slide ul {
+            list-style: none;
+            padding: 0;
+        }
+        .pillar-detail-slide li {
+            font-size: 22px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding-left: 45px;
+            position: relative;
+        }
+        .pillar-detail-slide li::before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 4px;
+            font-size: 22px;
+            color: var(--primary-yellow);
+            content: "\f00c"; /* check */
+        }
+        .pillar-detail-slide.bridge-slide li::before { color: var(--primary-blue); }
+        .pillar-detail-slide.support-slide li::before { color: #007bff; }
+
+
+        /* SLIDE 8: Pillar 3 Focus */
+        .support-focus-slide .content-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            flex-grow: 1;
+            align-items: center;
+        }
+        .support-focus-slide .pillar-small {
+            background-color: var(--secondary-blue);
+            border: 2px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 350px;
+            justify-content: center;
+        }
+        .support-focus-slide .pillar-small .icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+        }
+        .support-focus-slide .pillar-small h3 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 15px 0;
+        }
+        .support-focus-slide .pillar-small p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+        }
+        .support-focus-slide .icon.isolation { color: var(--primary-blue); }
+        .support-focus-slide .icon.mentorship { color: var(--primary-yellow); }
+
+        /* SLIDE 9: Benefits & Competition */
+        .benefits-slide .content-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            flex-grow: 1;
+        }
+        .benc_column {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+        }
+        .benc_column h3 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+        }
+        .benc_column.benefits h3 {
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        .benc_column.competition h3 {
+            color: #757575;
+            border-color: #757575;
+        }
+        .benc_column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .benc_column li {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 40px;
+        }
+        .benc_column li::before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 22px;
+        }
+        .benc_column.benefits li::before {
+            content: "\f00c"; /* check */
+            color: var(--primary-blue);
+        }
+        .benc_column.competition li::before {
+            content: "\f00d"; /* times */
+            color: #999;
+        }
+        .benc_column li strong {
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* SLIDE 10: Conclusion */
+        .conclusion-slide {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+        .conclusion-slide .content {
+            padding: 50px;
+        }
+        .conclusion-slide h2 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0;
+        }
+        .conclusion-slide h2 span {
+            color: var(--primary-yellow);
+        }
+        .conclusion-slide p {
+            font-size: 32px;
+            font-weight: 300;
+            margin: 20px 0 0 0;
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: Title Slide -->
+    <div class="slide-container title-slide" id="slide1">
+        <div class="title-text">
+            <h1>Project MARGA</h1>
+            <p>A New Pathway for Karnataka's Rural Youth</p>
+        </div>
+        <div class="title-image-container">
+            <img src="https://images.pexels.com/photos/8533857/pexels-photo-8533857.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="A construction worker looking at a city skyline.">
+        </div>
+        <div class="slide-number">1 / 10</div>
+    </div>
+
+    <!-- SLIDE 2: Need (The Big Picture) -->
+    <div class="slide-container need-slide-intro" id="slide2">
+        <h2>The "Broken Pathway"</h2>
+        <div class="insight">
+            <p>Millions of rural youth migrate to cities like Bengaluru for work.</p>
+            <p>But the system is failing them, leading to high dropout rates.</p>
+        </div>
+        <div class="insight-boxes">
+            <div class="insight-box skill-gap">Problem 1: Skill Mismatch</div>
+            <div class="insight-box support-gap">Problem 2: Urban Support Gap</div>
+        </div>
+        <p style="font-size: 28px; margin-top: 40px;">Youth are trained for the wrong jobs and have no support system when they arrive.</p>
+        <div class="slide-footer">NABC: Need</div>
+        <div class="slide-number">2 / 10</div>
+    </div>
+
+    <!-- SLIDE 3: Need (The Data) -->
+    <div class="slide-container need-slide-data" id="slide3">
+        <h2 class="slide-title">The "Revolving Door" in Numbers</h2>
+        <div class="chart-container">
+            <div class="chart-wrapper">
+                <div id="chart_div1" style="width: 100%; height: 450px;"></div>
+                <p class="chart-source">Source: Illustrative data based on KEA Report on DDU-GKY</p>
+            </div>
+            <div class="chart-wrapper">
+                <div id="chart_div2" style="width: 100%; height: 450px;"></div>
+                <p class="chart-source">Source: Illustrative data based on Report on Informal Economy (NSSO)</p>
+            </div>
+        </div>
+        <div class="slide-footer">NABC: Need</div>
+        <div class="slide-number">3 / 10</div>
+    </div>
+
+    <!-- SLIDE 4: Approach (3 Pillars) -->
+    <div class="slide-container approach-slide-pillars" id="slide4">
+        <h2 class="slide-title">The Approach: Project MARGA (The Pathway)</h2>
+        <div class="content-area">
+            <div class="pillar highlight">
+                <i class="fas fa-tools icon"></i>
+                <h3>1. SKILL</h3>
+                <p>Solving the <strong>Skill Gap</strong> with demand-driven training in rural hubs.</p>
+            </div>
+            <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="pillar">
+                <i class="fas fa-mobile-alt icon"></i>
+                <h3>2. BRIDGE</h3>
+                <p>Connecting them to <strong>Verified Jobs</strong> with a digital companion app.</p>
+            </div>
+            <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="pillar highlight">
+                <i class="fas fa-city icon"></i>
+                <h3>3. SUPPORT</h3>
+                <p>Solving the <strong>Support Gap</strong> with our "Urban Arrival Hub."</p>
+            </div>
+        </div>
+        <div class="slide-footer">NABC: Approach</div>
+        <div class="slide-number">4 / 10</div>
+    </div>
+
+    <!-- SLIDE 5: Pillar 1: SKILL -->
+    <div class="slide-container pillar-detail-slide" id="slide5">
+        <h2 class="slide-title">Pillar 1: Solving the Skill Gap (SKILL)</h2>
+        <div class="content-area">
+            <div class="icon-column">
+                <i class="fas fa-tools icon"></i>
+            </div>
+            <div class="text-column">
+                <ul>
+                    <li><strong>Stop training for "ghost" jobs.</strong> We only train for roles with immediate demand.</li>
+                    <li><strong>Employer-Co-Designed Curriculum:</strong> Training is built with Bengaluru's employers (logistics, manufacturing, services).</li>
+                    <li><strong>Rural Training Hubs:</strong> We train youth in their home districts (Yadgir, Raichur) *before* they migrate.</li>
+                    <li><strong>Holistic Skills:</strong> We add modules on urban life, workplace etiquette, and financial literacy.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">NABC: Approach</div>
+        <div class="slide-number">5 / 10</div>
+    </div>
+
+    <!-- SLIDE 6: Pillar 2: BRIDGE -->
+    <div class="slide-container pillar-detail-slide bridge-slide" id="slide6">
+        <h2 class="slide-title">Pillar 2: The Digital Companion (BRIDGE)</h2>
+        <div class="content-area">
+            <div class="icon-column">
+                <i class="fas fa-mobile-alt icon bridge"></i>
+            </div>
+            <div class="text-column">
+                <ul>
+                    <li>A <strong>simple, low-bandwidth, Kannada-language</strong> mobile app.</li>
+                    <li>Access to a curated list of <strong>verified jobs with formal contracts</strong>.</li>
+                    <li>One-touch link to social security registration (e-Shram, PF).</li>
+                    <li>A secure <strong>grievance helpline</strong> for wage theft or exploitation.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">NABC: Approach</div>
+        <div class="slide-number">6 / 10</div>
+    </div>
+
+    <!-- SLIDE 7: Pillar 3: SUPPORT (Introduction) -->
+    <div class="slide-container pillar-detail-slide support-slide" id="slide7">
+        <h2 class="slide-title">Pillar 3: Solving the Support Gap (SUPPORT)</h2>
+        <div class="content-area">
+            <div class="icon-column">
+                <i class="fas fa-building icon support"></i>
+            </div>
+            <div class="text-column">
+                <ul>
+                    <li>This is the <strong>missing piece</strong> of the entire skilling ecosystem.</li>
+                    <li>It's the <strong>"90-Day Landing Pad"</strong> that stops youth from dropping out.</li>
+                    <li>It's a physical and social safety net that turns a temporary job into a sustainable career.</li>
+                    <li>It directly solves the "Urban Shock" that forces youth to quit.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">NABC: Approach (Focus)</div>
+        <div class="slide-number">7 / 10</div>
+    </div>
+    
+    <!-- SLIDE 8: Pillar 3: SUPPORT (Details) - REVISED -->
+    <div class="slide-container support-focus-slide" id="slide8">
+        <h2 class="slide-title">The "Urban Arrival Hub" Model</h2>
+        <div class="content-area">
+            <div class="pillar-small">
+                <i class="fas fa-users icon isolation"></i>
+                <h3>Peer Community</h3>
+                <p>Solves the <strong>ISOLATION GAP</strong>. We build a support system from day one, including peer mentorship from successful migrants and community-building events.</p>
+            </div>
+            <div class="pillar-small" style="background-color: #fffde7; border-color: var(--primary-yellow);">
+                <i classm="fas fa-user-tie icon mentorship" style="color: var(--primary-yellow);"></i>
+                <h3>Expert Mentorship</h3>
+                <p>Solves the <strong>GUIDANCE GAP</strong>. We provide access to a network of industry experts for career advice, workplace problem-solving, and professional growth.</p>
+            </div>
+        </div>
+        <div class="slide-footer">NABC: Approach (Focus)</div>
+        <div class="slide-number">8 / 10</div>
+    </div>
+
+    <!-- SLIDE 9: Benefits & Competition -->
+    <div class="slide-container benefits-slide" id="slide9">
+        <h2 class="slide-title">The Value: Benefits & Competition</h2>
+        <div class="content-area">
+            <div class="benc_column benefits">
+                <h3>Our Benefits</h3>
+                <ul>
+                    <li><strong>For Youth:</strong> Job retention > 60%. A career, not just a gig.</li>
+                    <li><strong>For Employers:</strong> Slashes attrition costs. Access to a stable, vetted workforce.</li>
+                    <li><strong>For State:</strong> Turns "distress migration" into a formal economic driver.</li>
+                </ul>
+            </div>
+            <div class="benc_column competition">
+                <h3>The Competition (Old Way)</h3>
+                <ul>
+                    <li><strong>Siloed Approach:</strong> Skilling, welfare, and job placement are separate and broken.</li>
+                    <li><strong>Incomplete Focus:</strong> They *only* focus on the <strong>skill gap</strong> and completely ignore the <strong>support gap</strong>.</li>
+                    <li><strong>Our Difference:</strong> We are the only ones building an <strong>integrated pathway</strong> that solves *both* problems.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">NABC: Benefits & Competition</div>
+        <div class="slide-number">9 / 10</div>
+    </div>
+
+    <!-- SLIDE 10: Conclusion -->
+    <div class="slide-container conclusion-slide" id="slide10">
+        <div class="content">
+            <h2>This isn't just about <span>training</span>.</h2>
+            <p>It's about building a complete pathway to success.</p>
+            <p style="font-size: 24px; margin-top: 50px;">Let's pilot the "Urban Arrival Hub" in Bengaluru.</p>
+        </div>
+        <div class="slide-number">10 / 10</div>
+    </div>
+
+    <!-- Chart Drawing Script -->
+    <script type="text/javascript">
+        google.charts.load('current', {'packages':['corechart']});
+        google.charts.setOnLoadCallback(drawCharts);
+        function drawCharts() {
+            var data1 = google.visualization.arrayToDataTable([
+                ['Status', 'Percentage'],
+                ['Resigned within 6 months', 65],
+                ['Remained Employed', 35]
+            ]);
+            var options1 = {
+                title: 'The "Revolving Door" of Placement',
+                pieSliceText: 'percentage',
+                fontName: 'Roboto',
+                fontSize: 16,
+                titleTextStyle: {fontSize: 20, fontWeight: 'bold', color: '#333'},
+                legend: 'none',
+                slices: { 
+                    0: { color: '#004a99' }, /* Blue */
+                    1: { color: '#FDD835' }  /* Yellow */
+                },
+                height: 450,
+                chartArea: {width: '90%', height: '80%'}
+            };
+            var chart1 = new google.visualization.PieChart(document.getElementById('chart_div1'));
+            chart1.draw(data1, options1);
+
+            var data2 = google.visualization.arrayToDataTable([
+                ['Status', 'Percentage'],
+                ['No Written Contract', 82],
+                ['With Formal Contract', 18]
+            ]);
+            var options2 = {
+                title: 'The Informal Trap They\'re Placed Into',
+                pieSliceText: 'percentage',
+                fontName: 'Roboto',
+                fontSize: 16,
+                titleTextStyle: {fontSize: 20, fontWeight: 'bold', color: '#333'},
+                legend: 'none',
+                slices: { 
+                    0: { color: '#004a99' }, /* Blue */
+                    1: { color: '#FDD835' }  /* Yellow */
+                },
+                height: 450,
+                chartArea: {width: '90%', height: '80%'}
+            };
+            var chart2 = new google.visualization.PieChart(document.getElementById('chart_div2'));
+            chart2.draw(data2, options2);
+        }
+    </script>
+</body>
+</html>
+```
